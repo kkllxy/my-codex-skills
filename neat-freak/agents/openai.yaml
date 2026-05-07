@@ -1,0 +1,4 @@
+interface:
+  display_name: "Neat"
+  short_description: "Synchronize docs and agent memory"
+  default_prompt: "Use $neat-freak to reconcile project docs, AGENTS/CLAUDE instructions, and agent memory for a clean handoff."
