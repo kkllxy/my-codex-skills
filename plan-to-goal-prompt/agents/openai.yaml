@@ -1,4 +1,4 @@
 interface:
   display_name: "Plan to Goal Prompt"
   short_description: "Turn plans into auditable goal prompts"
-  default_prompt: "Use $plan-to-goal-prompt to convert my remaining plan into an auditable /goal prompt with a concrete Objective, mechanical Stop if conditions, a token budget, and neat-freak cleanup before completion."
+  default_prompt: "Use $plan-to-goal-prompt to convert my remaining plan into an auditable /goal prompt with a concrete Objective, mechanical Stop if conditions, complete-but-minimal implementation guidance, and neat-freak cleanup before completion."

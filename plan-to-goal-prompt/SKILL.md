@@ -1,6 +1,6 @@
 ---
 name: plan-to-goal-prompt
-description: Convert undeveloped plans, roadmaps, blocker analyses, remaining product work, or suggested development sequences into auditable /goal prompt blocks with a concrete Objective, Scope, Constraints, Done when, Stop if, a token budget, and mandatory neat-freak cleanup before goal completion. Use when the user asks to turn plans into goal format, write goal/boundary prompts, create execution-ready prompts from remaining work, or package a next development step for Codex goal mode.
+description: Convert undeveloped plans, roadmaps, blocker analyses, remaining product work, or suggested development sequences into auditable /goal prompt blocks with a concrete Objective, Scope, Constraints, Done when, Stop if, complete-but-minimal implementation guidance, and mandatory neat-freak cleanup before goal completion. Use when the user asks to turn plans into goal format, write goal/boundary prompts, create execution-ready prompts from remaining work, or package a next development step for Codex goal mode.
 ---
 
 # Plan To Goal Prompt
@@ -26,7 +26,7 @@ Turn an undeveloped plan into an execution-ready `/goal` prompt. Preserve the pl
 6. Add a hard completion cleanup requirement:
    - In `Constraints`, require the executing agent to trigger the `neat-freak` skill (`/neat` / `收尾`) before marking the goal complete.
    - In `Done when`, require evidence that `neat-freak` ran and either updated docs/memory or explicitly found no cleanup needed.
-7. Use `1000000` as the token budget unless the user explicitly gives another value.
+7. Add complete-but-minimal implementation guidance unless the user explicitly asks for a different execution style.
 
 ## Output Rules
 
@@ -53,7 +53,7 @@ Stop if:
 - <机械可识别的停止条件 1，比 Done when 更保守>
 - <机械可识别的停止条件 2>
 
-Use a token budget of 1000000 tokens for this goal.
+Prefer a complete but minimal implementation. Do not over-engineer beyond offline resilience testing, backup/restore verification, metrics snapshots, and incident drill support.
 ```
 
 ## Guidance
@@ -66,7 +66,7 @@ Use a token budget of 1000000 tokens for this goal.
 - Make `Done when` observable from the repo, command output, generated artifact, or review checklist. Prefer concrete paths and exact commands such as `npm test`, `pytest -q`, or `tsc --noEmit` over "tests pass".
 - Always include the `neat-freak` completion cleanup as both a hard constraint and an observable `Done when` item, even for small goals.
 - Make `Stop if` mechanically recognizable, such as needing a new dependency, approval, credential, schema migration, public API change, production access, or a file in a forbidden list. Treat it as more important than `Done when`: it prevents tunnel vision and boundary creep.
-- Always include a token budget. Use the user's explicit budget if provided; otherwise use `1000000`. Never write "as needed", "unlimited", or omit the budget line.
+- Always include the complete-but-minimal implementation guidance. Do not include a token budget line unless the user explicitly asks for one.
 - Do not invent unmentioned systems, credentials, dates, provider IDs, or approvals.
 - If the user's plan includes production, credentials, migrations, or external services, keep execution out of scope unless the user explicitly authorized it; place approval or access requirements in `Stop if`.
 
@@ -93,5 +93,5 @@ Stop if:
 - A change requires a real provider executable, credential, alias mapping, or approval record instance.
 - A change requires setting any read-only gate to true.
 
-Use a token budget of 1000000 tokens for this goal.
+Prefer a complete but minimal implementation. Do not over-engineer beyond offline resilience testing, backup/restore verification, metrics snapshots, and incident drill support.
 ```
